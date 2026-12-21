@@ -116,6 +116,7 @@ TEXT;
 }
 ?>
         /*
+        Lookup::dataColumns('audit'),
         'created_at:relativeTime',
         [
             'attribute' => 'id',

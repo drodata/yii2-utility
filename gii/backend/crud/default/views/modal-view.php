@@ -29,7 +29,7 @@ Modal::begin([
     'headerOptions' => [
         'class' => 'h3 text-center',
     ],
-    'size' => Modal::SIZE_LARGE,
+    //'size' => Modal::SIZE_LARGE,
 ]);
 <?= "?>\n" ?>
 

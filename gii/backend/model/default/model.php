@@ -155,6 +155,7 @@ class <?= $className ?> extends <?= '\\' . ltrim($generator->baseClass, '\\') . 
          *
             ['status', 'default', 'value' => self::STATUS_CREATED],
             ['quantity', 'validateQuantity'],
+            [['store_qty', 'unit_id', 'warehouse_id'], 'required', 'on' => self::SCENARIO_STORE],
             [
                 'people_id', 'unique',
                 'targetAttribute' => ['name', 'people_id'],
@@ -290,6 +291,18 @@ class <?= $className ?> extends <?= '\\' . ltrim($generator->baseClass, '\\') . 
                     ],
                 ];
                 //$visible = Yii::$app->user->can('x');
+                if (0) {
+                    $hint = 'xx';
+                }
+                break;
+            case 'export':
+                $options = [
+                    'title' => '导出',
+                    'icon' => 'file-excel-o',
+                    'color' => 'info',
+                    'data-method' => 'post',
+                ];
+                //$visible = Yii::$app->user->can('');
                 if (0) {
                     $hint = 'xx';
                 }

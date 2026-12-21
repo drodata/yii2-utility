@@ -38,15 +38,16 @@ echo GridView::widget([
 <?= !empty($generator->searchModelClass) ? "    'filterModel' => \$searchModel,\n    'columns' => [\n" : "    'columns' => [\n"; ?>
         /*
         ['class' => 'yii\grid\SerialColumn'],
+        Lookup::dataColumns('audit'),
         [
             'attribute' => 'id',
             'format' => 'raw',
             'value' => function ($model, $key, $index, $column) {
                 return $model->getId();
             },
-            'contentOptions' => [
-                'style' => 'width:100px;min-width:100px;',
-            ],
+            'headerOptions' => ['class' => 'cell-shrink'],
+            'contentOptions' => ['class' => 'cell-shrink'],
+            'filterInputOptions' => ['type' => 'number', 'class' => 'form-control', 'step' => 1],
         ],
         */
 <?php

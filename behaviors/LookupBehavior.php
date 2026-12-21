@@ -129,10 +129,6 @@ class LookupBehavior extends \yii\base\Behavior
         $code = $this->owner->$attribute;
         $color = $colorMap[$code];
 
-        if (empty($code) || empty($color)) {
-            return '';
-        }
-
         if (is_array($color)) {
             $labelColor = ArrayHelper::remove($color, 'color', 'default');
             $labelText = ArrayHelper::remove($color, 'text', $this->lookup($attribute));
@@ -140,6 +136,7 @@ class LookupBehavior extends \yii\base\Behavior
             $labelColor = $color;
             $labelText = $this->lookup($attribute);
         }
+        return $labelText;
 
         return Html::tag('span', $labelText, [
             'class' => "label label-{$labelColor}",

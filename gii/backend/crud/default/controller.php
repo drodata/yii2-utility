@@ -35,6 +35,8 @@ use yii\web\NotFoundHttpException;
 use yii\web\ForbiddenHttpException;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
+use backend\filters\OwnerFilter;
+use backend\models\DownloadForm;
 use <?= ltrim($generator->modelClass, '\\') ?>;
 <?php if (!empty($generator->searchModelClass)): ?>
 use <?= ltrim($generator->searchModelClass, '\\') . (isset($searchModelAlias) ? " as $searchModelAlias" : "") ?>;
@@ -82,7 +84,7 @@ class <?= $controllerClass ?> extends <?= StringHelper::basename($generator->bas
     {
         return [
             'access' => [
-                'class' => AccessControl::className(),
+                'class' => AccessControl::class,
                 'rules' => [
                     [
                         'actions' => ['create', 'update', 'delete', 'toggle-visibility'],
@@ -97,11 +99,18 @@ class <?= $controllerClass ?> extends <?= StringHelper::basename($generator->bas
                 ],
             ],
             'verbs' => [
-                'class' => VerbFilter::className(),
+                'class' => VerbFilter::class,
                 'actions' => [
                     'delete' => ['POST'],
+                    'export' => ['POST'],
                     'toggle-visibility' => ['POST'],
                 ],
+            ],
+            'owner' => [
+                'class' => OwnerFilter::class,
+                'modelClass' => '<?= $generator->modelClass ?>',
+                'only' => ['view', 'export'],
+                //'exceptItems' => ['root'],
             ],
         ];
     }
@@ -322,5 +331,14 @@ if (count($pks) === 1) {
             'model' => $model,
             'items' => $items,
         ]);
+    }
+
+    /**
+     * Export
+     */
+    public function actionExport($id)
+    {
+        $model = new DownloadForm(['key' => DownloadForm::KEY_XXX, 'id' => $id]);
+        $model->download();
     }
 }

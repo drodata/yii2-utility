@@ -24,7 +24,7 @@ use yii\widgets\ListView;
 use yii\helpers\Markdown;
 <?php endif; ?>
 use drodata\helpers\Html;
-use drodata\widgets\Box;
+use backend\widgets\Box;
 use backend\models\Lookup;
 use <?= $generator->indexWidgetType === 'grid' ? "yii\\grid\\GridView" : "yii\\widgets\\ListView" ?>;
 <?= $generator->enablePjax ? "use yii\widgets\Pjax;\n" : '' ?>

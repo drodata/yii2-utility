@@ -23,7 +23,7 @@ echo "<?php\n";
 
 use yii\bootstrap\ActiveForm;
 use drodata\helpers\Html;
-use drodata\widgets\Box;
+use backend\widgets\Box;
 use backend\models\Lookup;
 use kartik\select2\Select2;
 

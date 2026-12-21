@@ -1,0 +1,195 @@
+/*
+ * File: skin-yl.css
+ * Description: 现代感视觉焕新补丁（保留 .skin-blue 类名以兼容原系统）
+ * Base: AdminLTE 2.x
+ */
+:root {
+    --brand-primary: #345d9d;         /* 稳重蓝：用于选中、主按钮、标题线 */
+    --brand-primary-hover: #2a4b80;   /* 深品牌蓝：用于悬停状态 */
+    --brand-secondary: #2c3e50;       /* 深蓝黑：用于 Logo、核心文字 */
+    --brand-link: #3c8dbc;            /* 用于：链接（比主蓝色稍亮一点，更像传统链接） */
+    --brand-link-hover: #72afd2;      /* 链接悬停 */
+
+    /* --- 背景与容器 (Backgrounds & Containers) --- */
+    --bg-global: #f0f3f6;             /* 冰川灰：全局页面背景 */
+    --bg-card: #ffffff;               /* 纯白：卡片、DataTable、DetailView 背景 */
+    --bg-sidebar: #2c313c;            /* 蓝灰黑：侧边栏背景 */
+    --bg-sidebar-active: #242933;     /* 深色：侧边栏选中行背景 */
+
+    /* --- 文字颜色 (Typography) --- */
+    --text-main: #2e384d;             /* 核心数据色：深蓝黑，极高读写效率 */
+    --text-muted: #7a869a;            /* 辅助文字色：灰蓝色，用于标签、表头 */
+    --text-sidebar: #abb2bf;          /* 侧边栏文字：浅灰蓝 */
+    --text-on-brand: #ffffff;         /* 品牌色上的反白文字 */
+    /* --- 表头专用 --- */
+    --text-header: #444444;           /* 表头文字默认色：深灰 */
+    --text-header-hover: #345d9d;     /* 表头悬停色：品牌蓝 */
+
+    /* --- 边框与装饰 (Borders & Accents) --- */
+    --border-color: #e1e5eb;          /* 柔和边框线：代替默认粗线 */
+    --scrollbar-track: #f1f1f1;       /* 滚动条轨道颜色 */
+}
+
+/* --- 1. 顶部导航栏 (Main Header) --- */
+.skin-blue .main-header .navbar {
+  background-color: var(--brand-primary) !important;
+}
+.skin-blue .main-header .navbar .nav > li > a {
+  color: #ffffff;
+}
+.skin-blue .main-header .navbar .nav > li > a:hover,
+.skin-blue .main-header .navbar .nav > li > a:active,
+.skin-blue .main-header .navbar .nav > li > a:focus,
+.skin-blue .main-header .navbar .nav .open > a {
+  background: rgba(0, 0, 0, 0.05);
+  color: #ffffff;
+}
+.skin-blue .main-header .navbar .sidebar-toggle {
+  color: #ffffff;
+}
+.skin-blue .main-header .navbar .sidebar-toggle:hover {
+  background-color: #2a4b80; /* 悬停深蓝色 */
+}
+
+/* Logo 区域 */
+.skin-blue .main-header .logo {
+  background-color: #2c3e50 !important; /* 深蓝黑 */
+  color: #ffffff;
+  border-bottom: 0 solid transparent;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.skin-blue .main-header .logo:hover {
+  background-color: #243342 !important;
+}
+
+/* --- 2. 侧边栏 (Main Sidebar) --- */
+.skin-blue .wrapper,
+.skin-blue .main-sidebar,
+.skin-blue .left-side {
+  background-color: #2c313c !important; /* 蓝灰色背景 */
+}
+
+.skin-blue .sidebar-menu > li > a {
+  border-left: 3px solid transparent;
+  color: #abb2bf !important; 
+  padding: 12px 15px;
+  transition: all 0.2s ease;
+}
+
+/* 菜单激活与悬停 */
+.skin-blue .sidebar-menu > li:hover > a,
+.skin-blue .sidebar-menu > li.active > a {
+  color: #ffffff !important;
+  background: #242933 !important; 
+  border-left-color: var(--brand-primary) !important;
+}
+
+/* 子菜单 (Treeview) */
+.skin-blue .sidebar-menu > li > .treeview-menu {
+  background: #21252d !important; 
+}
+.skin-blue .treeview-menu > li > a {
+  color: #8a919e;
+  padding: 8px 5px 8px 20px;
+}
+.skin-blue .treeview-menu > li.active > a,
+.skin-blue .treeview-menu > li > a:hover {
+  color: var(--brand-primary) !important; 
+  background: transparent !important;
+}
+
+/* 侧边栏标题 (Header) */
+.skin-blue .sidebar-menu > li.header {
+  color: #5c6773;
+  background: #2c313c;
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 15px 15px 5px 15px;
+}
+
+/* --- 3. 全局布局补丁 --- */
+/* 强制内容区背景为冰川灰 */
+.skin-blue .content-wrapper,
+.skin-blue .main-footer {
+  background-color: #f0f3f6 !important;
+}
+
+/* 内容区标题美化 */
+.skin-blue .content-header > h1 {
+  color: #2e384d;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* --- 4. 侧边栏搜索框 --- */
+.skin-blue .sidebar-form {
+  border: 1px solid #3d4452 !important;
+  margin: 10px 10px !important;
+  background: #3d4452 !important;
+  border-radius: 4px !important;
+}
+.skin-blue .sidebar-form input[type="text"],
+.skin-blue .sidebar-form .btn {
+  background-color: #3d4452 !important;
+  border: none !important;
+  color: #abb2bf !important;
+}
+
+/* --- 5. 滚动条抖动修复方案 --- */
+html {
+    overflow-y: scroll !important; 
+}
+body.skin-blue.modal-open {
+    padding-right: 0 !important; 
+}
+
+/* --- 6. Nav Tabs --- */
+.nav-tabs-custom > .nav-tabs > li.active {
+    border-top-color: var(--brand-primary) !important;
+}
+
+/* --- 7. GridView --- */
+.grid-view .table thead th a {
+    color: var(--text-header) !important;
+    font-weight: 600;
+    text-decoration: none !important;
+    display: block;
+    width: 100%;
+}
+.grid-view .table thead th a:hover {
+    color: var(--text-header-hover) !important;
+}
+.grid-view .table thead th a.asc:after {
+    content: " \2191";
+    color: var(--brand-primary);
+}
+.grid-view .table thead th a.desc:after {
+    content: " \2193";
+    color: var(--brand-primary);
+}
+
+.grid-view .table td a {
+    color: var(--brand-link) !important;
+    text-decoration: none;
+}
+.grid-view .table td a:hover {
+    color: var(--brand-link-hover) !important;
+}
+
+.cell-link, .cell-num-link {
+    color:#333 !important;
+    cursor: pointer;
+    display: inline-block; /* 确保边框宽度跟随内容 */
+    padding-bottom: 1px;
+}
+.cell-link:hover, .cell-num-link:hover {
+    color: var(--brand-link-hover) !important;
+    text-decoration: none !important; /* 禁用默认链接样式 */
+}
+.pagination .active a {
+    background-color: var(--brand-primary) !important;
+    border-color: var(--brand-primary) !important;
+}
+
+/* --- 99. Misc --- */

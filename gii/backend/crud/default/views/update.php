@@ -20,7 +20,7 @@ echo "<?php\n";
 
 use yii\helpers\Markdown;
 use drodata\helpers\Html;
-use drodata\widgets\Box;
+use backend\widgets\Box;
 
 $this->title = '修改<?= $modelNameCn ?>';
 $this->params = [

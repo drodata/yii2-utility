@@ -18,7 +18,7 @@ echo "<?php\n";
 
 use drodata\helpers\Html;
 use yii\helpers\Markdown;
-use drodata\widgets\Box;
+use backend\widgets\Box;
 
 $this->title = '新建<?= $modelNameCn ?>';
 $this->params = [

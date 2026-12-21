@@ -120,6 +120,20 @@ class <?= $searchModelClass ?> extends <?= isset($modelAlias) ? $modelAlias : $m
         <?= implode("\n        ", $searchConditions) ?>
             //->andFilterWhere(['like', '{{%t}}.c', $this->getAttribute('t.c')]);
 
+        /*
+        $time = $this->created_at;
+        $query->andFilterWhere([
+            'between',
+            '{{%rb_rule}}.created_at',
+            empty($time) ? '' : strtotime(explode('-', $time[0] . ' 00:00:00')),
+            empty($time) ? '' : strtotime(explode('-', $time[1] . ' 23:59:59'))
+        ]);
+        $query->andFilterWhere([
+            'or',
+            ['like', '{{%company}}.full_name', $this->getAttribute('customer.full_name')],
+            ['like', '{{%company}}.short_name', $this->getAttribute('customer.full_name')]
+        ]);
+        */
         return $dataProvider;
     }
 
