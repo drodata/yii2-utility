@@ -136,8 +136,6 @@ class LookupBehavior extends \yii\base\Behavior
             $labelColor = $color;
             $labelText = $this->lookup($attribute);
         }
-        return $labelText;
-
         return Html::tag('span', $labelText, [
             'class' => "label label-{$labelColor}",
         ]);
