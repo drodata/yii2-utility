@@ -1,0 +1,197 @@
+/*
+ * File: skin-green.css
+ * Description: 现代感视觉焕新补丁 - 绿色子系统版（工业翡翠/松石绿）
+ * Base: AdminLTE 2.x
+ */
+:root {
+    --brand-primary: #2e7d5b;         /* 松石绿：用于选中、主按钮、标题线 */
+    --brand-primary-hover: #236146;   /* 深松绿：用于悬停状态 */
+    --brand-secondary: #1f4f3b;       /* 墨青绿：用于 Logo 背景 */
+    --brand-secondary-hover: #183d2e; /* Logo 悬停 */
+    --brand-link: #3b9e76;            /* 翡翠绿：用于链接（比主色稍亮） */
+    --brand-link-hover: #62b895;      /* 链接悬停 */
+
+    /* --- 背景与容器 (Backgrounds & Containers) --- */
+    --bg-global: #f0f3f6;             /* 冰川灰：全局页面背景 */
+    --bg-card: #ffffff;               /* 纯白：卡片、DataTable、DetailView 背景 */
+    --bg-sidebar: #26302d;            /* 微绿灰黑：侧边栏背景 */
+    --bg-sidebar-active: #1d2623;     /* 深绿黑：侧边栏选中行背景 */
+    --bg-sidebar-sub: #18201d;        /* 子菜单背景 */
+    --bg-sidebar-form: #364540;       /* 侧边栏搜索框背景 */
+
+    /* --- 文字颜色 (Typography) --- */
+    --text-main: #2e384d;             /* 核心数据色：深蓝黑，极高读写效率 */
+    --text-muted: #7a869a;            /* 辅助文字色：灰蓝色，用于标签、表头 */
+    --text-sidebar: #aebfb9;          /* 侧边栏文字：浅灰绿 */
+    --text-sidebar-sub: #869992;      /* 子菜单文字 */
+    --text-sidebar-header: #5c6e68;   /* 侧边栏分类标题 */
+    --text-on-brand: #ffffff;         /* 品牌色上的反白文字 */
+
+    /* --- 表头专用 --- */
+    --text-header: #444444;           /* 表头文字默认色：深灰 */
+    --text-header-hover: #2e7d5b;     /* 表头悬停色：松石绿 */
+
+    /* --- 边框与装饰 (Borders & Accents) --- */
+    --border-color: #e1e5eb;          /* 柔和边框线 */
+    --scrollbar-track: #f1f1f1;       /* 滚动条轨道颜色 */
+}
+
+/* --- 1. 顶部导航栏 (Main Header) --- */
+.skin-green .main-header .navbar {
+  background-color: var(--brand-primary) !important;
+}
+.skin-green .main-header .navbar .nav > li > a {
+  color: var(--text-on-brand);
+}
+.skin-green .main-header .navbar .nav > li > a:hover,
+.skin-green .main-header .navbar .nav > li > a:active,
+.skin-green .main-header .navbar .nav > li > a:focus,
+.skin-green .main-header .navbar .nav .open > a {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--text-on-brand);
+}
+.skin-green .main-header .navbar .sidebar-toggle {
+  color: var(--text-on-brand);
+}
+.skin-green .main-header .navbar .sidebar-toggle:hover {
+  background-color: var(--brand-primary-hover);
+}
+
+/* Logo 区域 */
+.skin-green .main-header .logo {
+  background-color: var(--brand-secondary) !important;
+  color: var(--text-on-brand);
+  border-bottom: 0 solid transparent;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.skin-green .main-header .logo:hover {
+  background-color: var(--brand-secondary-hover) !important;
+}
+
+/* --- 2. 侧边栏 (Main Sidebar) --- */
+.skin-green .wrapper,
+.skin-green .main-sidebar,
+.skin-green .left-side {
+  background-color: var(--bg-sidebar) !important;
+}
+
+.skin-green .sidebar-menu > li > a {
+  border-left: 3px solid transparent;
+  color: var(--text-sidebar) !important;
+  padding: 12px 15px;
+  transition: all 0.2s ease;
+}
+
+/* 菜单激活与悬停 */
+.skin-green .sidebar-menu > li:hover > a,
+.skin-green .sidebar-menu > li.active > a {
+  color: var(--text-on-brand) !important;
+  background: var(--bg-sidebar-active) !important;
+  border-left-color: var(--brand-primary) !important;
+}
+
+/* 子菜单 (Treeview) */
+.skin-green .sidebar-menu > li > .treeview-menu {
+  background: var(--bg-sidebar-sub) !important;
+}
+.skin-green .treeview-menu > li > a {
+  color: var(--text-sidebar-sub);
+  padding: 8px 5px 8px 20px;
+}
+.skin-green .treeview-menu > li.active > a,
+.skin-green .treeview-menu > li > a:hover {
+  color: var(--brand-link-hover) !important; /* 深底上使用稍亮的绿色，保证可读性 */
+  background: transparent !important;
+}
+
+/* 侧边栏标题 (Header) */
+.skin-green .sidebar-menu > li.header {
+  color: var(--text-sidebar-header);
+  background: var(--bg-sidebar);
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 15px 15px 5px 15px;
+}
+
+/* --- 3. 全局布局补丁 --- */
+.skin-green .content-wrapper,
+.skin-green .main-footer {
+  background-color: var(--bg-global) !important;
+}
+
+.skin-green .content-header > h1 {
+  color: var(--text-main);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* --- 4. 侧边栏搜索框 --- */
+.skin-green .sidebar-form {
+  border: 1px solid var(--bg-sidebar-form) !important;
+  margin: 10px 10px !important;
+  background: var(--bg-sidebar-form) !important;
+  border-radius: 4px !important;
+}
+.skin-green .sidebar-form input[type="text"],
+.skin-green .sidebar-form .btn {
+  background-color: var(--bg-sidebar-form) !important;
+  border: none !important;
+  color: var(--text-sidebar) !important;
+}
+
+/* --- 5. 滚动条抖动修复方案 --- */
+html {
+    overflow-y: scroll !important;
+}
+body.skin-green.modal-open {
+    padding-right: 0 !important;
+}
+
+/* --- 6. Nav Tabs --- */
+.nav-tabs-custom > .nav-tabs > li.active {
+    border-top-color: var(--brand-primary) !important;
+}
+
+/* --- 7. GridView --- */
+.grid-view .table thead th a {
+    color: var(--text-header) !important;
+    font-weight: 600;
+    text-decoration: none !important;
+    display: block;
+    width: 100%;
+}
+.grid-view .table thead th a:hover {
+    color: var(--text-header-hover) !important;
+}
+.grid-view .table thead th a.asc:after {
+    content: " \2191";
+    color: var(--brand-primary);
+}
+.grid-view .table thead th a.desc:after {
+    content: " \2193";
+    color: var(--brand-primary);
+}
+
+.grid-view .table td a {
+    color: var(--brand-link) !important;
+    text-decoration: none;
+}
+.grid-view .table td a:hover {
+    color: var(--brand-link-hover) !important;
+}
+
+.cell-link, .cell-num-link {
+    color: #333 !important;
+    cursor: pointer;
+    display: inline-block;
+    padding-bottom: 1px;
+}
+.cell-link:hover, .cell-num-link:hover {
+    color: var(--brand-link-hover) !important;
+    text-decoration: none !important;
+}
+.pagination .active a {
+    background-color: var(--brand-primary) !important;
+    border-color: var(--brand-primary) !important;
+}
